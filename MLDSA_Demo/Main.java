@@ -33,6 +33,7 @@ import java.nio.charset.StandardCharsets;
 
 
 public class Main {
+    //注册加密提供者普通密码学和后量子密码学
     static {
         Security.addProvider(new BouncyCastleProvider());
         Security.addProvider(new BouncyCastlePQCProvider());
@@ -99,9 +100,20 @@ public class Main {
 
 
         //System.exit(0);
+
+        //以上代码可以忽略，这是学习过程中做笔记的东西，下面开始本专题正式
+
         try {
             System.out.println("使用底层Dilithium API生成证书...");
-            generateCertificateWithLowLevelAPI();
+            // 测试ML-DSA-44，ML-DSA-65和ML-DSA-87
+            System.out.println("=== ML-DSA-44 生成X509证书示例 ===");
+            generateCertificateWithLowLevelAPI(2);
+
+            System.out.println("=== ML-DSA-65 生成X509证书示例 ===");
+            generateCertificateWithLowLevelAPI(3);
+
+            System.out.println("=== ML-DSA-87 生成X509证书示例 ===");
+            generateCertificateWithLowLevelAPI(5);
 
         } catch (Exception e) {
             System.out.println("证书生成失败: " + e.getMessage());
@@ -109,11 +121,20 @@ public class Main {
         }
     }
 
-    private static void generateCertificateWithLowLevelAPI() throws Exception {
+    private static void generateCertificateWithLowLevelAPI(Integer KeyType) throws Exception {
         SecureRandom random = new SecureRandom();
 
-        // 使用Dilithium5参数
+        // 默认使用Dilithium2参数
         DilithiumParameters params = DilithiumParameters.dilithium5;
+        if(KeyType==2){
+            params = DilithiumParameters.dilithium2;
+        }
+        if(KeyType==3){
+            params = DilithiumParameters.dilithium3;
+        }
+        if(KeyType==5){
+            params = DilithiumParameters.dilithium5;
+        }
         DilithiumKeyPairGenerator keyPairGen = new DilithiumKeyPairGenerator();
         keyPairGen.init(new org.bouncycastle.pqc.crypto.crystals.dilithium.DilithiumKeyGenerationParameters(random, params));
 
@@ -121,14 +142,14 @@ public class Main {
         DilithiumPublicKeyParameters pubKey = (DilithiumPublicKeyParameters) keyPair.getPublic();
         DilithiumPrivateKeyParameters privKey = (DilithiumPrivateKeyParameters) keyPair.getPrivate();
 
-        System.out.println("Dilithium5密钥对生成成功");
+        System.out.println("Dilithium"+ KeyType +" 密钥对生成成功");
 
         // 设置正确的OID和参数（包含NULL）
         AlgorithmIdentifier sigAlgId = getAlgorithmIdentifier(params);
         System.out.println("使用算法OID: " + sigAlgId.getAlgorithm());
 
         // 构建证书
-        X500Name subject = new X500Name("CN=Test Dilithium Certificate, O=Demo, C=CN");
+        X500Name subject = new X500Name("CN=Test Dilithium"+ KeyType +" Certificate, O=Demo, C=CN");
         BigInteger serial = BigInteger.valueOf(System.currentTimeMillis());
         Instant now = Instant.now();
         Date notBefore = Date.from(now);
@@ -186,10 +207,10 @@ public class Main {
         // 可以在这里添加验证逻辑来检查是否包含05 00
 
         // 输出文件
-        writeCertificateToPEM(cert, "dilithium_cert.crt");
-        writePrivateKeyToPEM(privKey.getEncoded(), "dilithium_private_key.pem");
-        writePublicKeyToPEM(pubKey.getEncoded(), "dilithium_public_key.pem");
-        writeCertificateToDER(cert, "dilithium_cert.der");
+        writeCertificateToPEM(cert, "./out/dilithium"+ KeyType +"_cert.crt");
+        writePrivateKeyToPEM(privKey.getEncoded(), "./out/dilithium"+ KeyType +"_private_key.pem");
+        writePublicKeyToPEM(pubKey.getEncoded(), "./out/dilithium"+ KeyType +"_public_key.pem");
+        writeCertificateToDER(cert, "./out/dilithium"+ KeyType +"_cert.der");
 
         System.out.println("=== 证书信息 ===");
         System.out.println("主题: " + cert.getSubjectX500Principal());
