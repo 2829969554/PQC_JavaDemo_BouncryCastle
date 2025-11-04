@@ -40,8 +40,8 @@ public class Main {
 
             MLKEMPublicKeyParameters publicKey = (MLKEMPublicKeyParameters) keyPair.getPublic();
             MLKEMPrivateKeyParameters privateKey = (MLKEMPrivateKeyParameters) keyPair.getPrivate();
-            System.out.println("公钥（字节:"+publicKey.getEncoded().length+"）:" + Hex.toHexString(publicKey.getEncoded()));
-            System.out.println("私钥（字节:"+privateKey.getEncoded().length +"）:" + Hex.toHexString(privateKey.getEncoded()));
+            System.out.println("公钥("+publicKey.getEncoded().length+" 字节):" + Hex.toHexString(publicKey.getEncoded()));
+            System.out.println("私钥("+privateKey.getEncoded().length +" 字节):" + Hex.toHexString(privateKey.getEncoded()));
             // 2. 要加密的原始数据
             String originalData = "这是一条需要加密的敏感数据，包含重要信息！";
             System.out.println("原始数据: " + originalData);
@@ -50,8 +50,8 @@ public class Main {
             System.out.println("\n2. 开始加密过程...");
             EncryptionResult encryptionResult = encryptData(publicKey, originalData.getBytes());
 
-            System.out.println("封装后的密文长度: " + encryptionResult.encapsulatedKey.length + " 字节");
-            System.out.println("数据密文长度: " + encryptionResult.encryptedData.length + " 字节");
+            System.out.println("封装后的密文("+encryptionResult.encapsulatedKey.length+" 字节): " + Hex.toHexString(encryptionResult.encapsulatedKey));
+            System.out.println("数据密文("+encryptionResult.encryptedData.length+" 字节): " + Hex.toHexString(encryptionResult.encryptedData));
             System.out.println("使用的共享密钥: " +
                     Hex.toHexString(encryptionResult.sharedSecret));
 
