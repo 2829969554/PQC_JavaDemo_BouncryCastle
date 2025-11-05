@@ -1,5 +1,6 @@
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.DERNull;
+import org.bouncycastle.asn1.pkcs.PrivateKeyInfo;
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
@@ -58,7 +59,8 @@ public class Main {
         /* 2. 构造 AlgorithmIdentifier（含 NULL） */
         ASN1ObjectIdentifier oid = getSLHDSA_OID(params);
         AlgorithmIdentifier sigAlgId = new AlgorithmIdentifier(oid);//这里oid后面需要跟, DERNull.INSTANCE
-
+        PrivateKeyInfo prikeypkcs8 = new PrivateKeyInfo(sigAlgId,privKey.getEncoded());
+        SubjectPublicKeyInfo pubkeypkcs8 = new SubjectPublicKeyInfo(sigAlgId,pubKey.getEncoded());
         /* 3. 构造 SubjectPublicKeyInfo */
         SubjectPublicKeyInfo pubInfo = new SubjectPublicKeyInfo(
                 new AlgorithmIdentifier(oid),//这里oid后面需要跟, DERNull.INSTANCE
@@ -97,8 +99,8 @@ public class Main {
                 .getCertificate(holder);
 
         writeCertificateToPEM(cert,  "./out/slh_dsa_" + suffix + "_cert.crt");
-        writePrivateKeyToPEM(privKey.getEncoded(), "./out/slh_dsa_" + suffix + "_priv.pem");
-        writePublicKeyToPEM (pubKey.getEncoded(),  "./out/slh_dsa_" + suffix + "_pub.pem");
+        writePrivateKeyToPEM(prikeypkcs8.getEncoded(), "./out/slh_dsa_" + suffix + "_priv.pem");
+        writePublicKeyToPEM (pubkeypkcs8 .getEncoded(),  "./out/slh_dsa_" + suffix + "_pub.pem");
 
         System.out.println("SLH-DSA-" + suffix + " 证书生成完成");
         System.out.println("  主题 : " + cert.getSubjectX500Principal());
