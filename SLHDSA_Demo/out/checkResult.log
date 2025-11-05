@@ -1,0 +1,84 @@
+=== CHECK START 2025/11/06 ÖÜËÄ  0:20:08.85 ===
+OpenSSL 3.5.4 30 Sep 2025 (Library: OpenSSL 3.5.4 30 Sep 2025)
+
+---------------------------------------------
+  Checking slh_dsa_sha2_128f ...
+---------------------------------------------
+[slh_dsa_sha2_128f] Extracting Certificate Public Key Hash
+CERT_HASH = SHA2-256(stdin)= 464e9e53d610623b78480e58e319e073fdba1390d9d6ddf199005155c7f1e530
+[slh_dsa_sha2_128f] Extracting Public Key Hash
+PUB_HASH = SHA2-256(stdin)= 464e9e53d610623b78480e58e319e073fdba1390d9d6ddf199005155c7f1e530
+[slh_dsa_sha2_128f] Extracting Private Key ¡ú Public Key Hash
+PRIV_PUB_HASH = SHA2-256(stdin)= 464e9e53d610623b78480e58e319e073fdba1390d9d6ddf199005155c7f1e530
+[slh_dsa_sha2_128f] Match result:
+  - Certificate ? PublicKey     OK
+  - Certificate ? PrivateKey    OK
+  - PublicKey  ? PrivateKey     OK
+
+---------------------------------------------
+  Checking slh_dsa_sha2_128s ...
+---------------------------------------------
+[slh_dsa_sha2_128s] Extracting Certificate Public Key Hash
+CERT_HASH = SHA2-256(stdin)= 20eca1564d517477fd7e08f23537cb8a1119e6af7e0b39530d627207cdd99a2e
+[slh_dsa_sha2_128s] Extracting Public Key Hash
+PUB_HASH = SHA2-256(stdin)= 20eca1564d517477fd7e08f23537cb8a1119e6af7e0b39530d627207cdd99a2e
+[slh_dsa_sha2_128s] Extracting Private Key ¡ú Public Key Hash
+PRIV_PUB_HASH = SHA2-256(stdin)= 20eca1564d517477fd7e08f23537cb8a1119e6af7e0b39530d627207cdd99a2e
+[slh_dsa_sha2_128s] Match result:
+  - Certificate ? PublicKey     OK
+  - Certificate ? PrivateKey    OK
+  - PublicKey  ? PrivateKey     OK
+---------------------------------------------
+  Checking slh_dsa_sha2_192f ...
+---------------------------------------------
+[slh_dsa_sha2_192f] Extracting Certificate Public Key Hash
+CERT_HASH = SHA2-256(stdin)= 30b65a284919f47c8b6bc3f49a74a29e160ac9a0788d7fdc38b29c20ca947f20
+[slh_dsa_sha2_192f] Extracting Public Key Hash
+PUB_HASH = SHA2-256(stdin)= 30b65a284919f47c8b6bc3f49a74a29e160ac9a0788d7fdc38b29c20ca947f20
+[slh_dsa_sha2_192f] Extracting Private Key ¡ú Public Key Hash
+PRIV_PUB_HASH = SHA2-256(stdin)= 30b65a284919f47c8b6bc3f49a74a29e160ac9a0788d7fdc38b29c20ca947f20
+[slh_dsa_sha2_192f] Match result:
+  - Certificate ? PublicKey     OK
+  - Certificate ? PrivateKey    OK
+  - PublicKey  ? PrivateKey     OK
+
+---------------------------------------------
+  Checking slh_dsa_sha2_192s ...
+---------------------------------------------
+[slh_dsa_sha2_192s] Extracting Certificate Public Key Hash
+CERT_HASH = SHA2-256(stdin)= 93a6042c4aca9d3597223e0f8b41e2d6bf2a5bc3117a7d76b30ff968bc519674
+[slh_dsa_sha2_192s] Extracting Public Key Hash
+PUB_HASH = SHA2-256(stdin)= 93a6042c4aca9d3597223e0f8b41e2d6bf2a5bc3117a7d76b30ff968bc519674
+[slh_dsa_sha2_192s] Extracting Private Key ¡ú Public Key Hash
+PRIV_PUB_HASH = SHA2-256(stdin)= 93a6042c4aca9d3597223e0f8b41e2d6bf2a5bc3117a7d76b30ff968bc519674
+[slh_dsa_sha2_192s] Match result:
+  - Certificate ? PublicKey     OK
+  - Certificate ? PrivateKey    OK
+  - PublicKey  ? PrivateKey     OK
+---------------------------------------------
+  Checking slh_dsa_sha2_256f ...
+---------------------------------------------
+[slh_dsa_sha2_256f] Extracting Certificate Public Key Hash
+CERT_HASH = SHA2-256(stdin)= 54fc5f82c66c98b09d6d61251fdc6b3d83f787ad6fa6af15b96ee538200a2abf
+[slh_dsa_sha2_256f] Extracting Public Key Hash
+PUB_HASH = SHA2-256(stdin)= 54fc5f82c66c98b09d6d61251fdc6b3d83f787ad6fa6af15b96ee538200a2abf
+[slh_dsa_sha2_256f] Extracting Private Key ¡ú Public Key Hash
+PRIV_PUB_HASH = SHA2-256(stdin)= 54fc5f82c66c98b09d6d61251fdc6b3d83f787ad6fa6af15b96ee538200a2abf
+[slh_dsa_sha2_256f] Match result:
+  - Certificate ? PublicKey     OK
+  - Certificate ? PrivateKey    OK
+  - PublicKey  ? PrivateKey     OK
+
+---------------------------------------------
+  Checking slh_dsa_sha2_256s ...
+---------------------------------------------
+[slh_dsa_sha2_256s] Extracting Certificate Public Key Hash
+CERT_HASH = SHA2-256(stdin)= 89399690cb108eeaf6995b7a5d0c092d5efcaa98ae2cdb3cc080ed2ec17ba8d9
+[slh_dsa_sha2_256s] Extracting Public Key Hash
+PUB_HASH = SHA2-256(stdin)= 89399690cb108eeaf6995b7a5d0c092d5efcaa98ae2cdb3cc080ed2ec17ba8d9
+[slh_dsa_sha2_256s] Extracting Private Key ¡ú Public Key Hash
+PRIV_PUB_HASH = SHA2-256(stdin)= 89399690cb108eeaf6995b7a5d0c092d5efcaa98ae2cdb3cc080ed2ec17ba8d9
+[slh_dsa_sha2_256s] Match result:
+  - Certificate ? PublicKey     OK
+  - Certificate ? PrivateKey    OK
+  - PublicKey  ? PrivateKey     OK

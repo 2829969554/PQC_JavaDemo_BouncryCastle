@@ -1,0 +1,52 @@
+=== CHECK START 2025/11/05 周三 23:10:32.18 ===
+OpenSSL 3.5.4 30 Sep 2025 (Library: OpenSSL 3.5.4 30 Sep 2025)
+
+---------------------------------------------
+  Checking Dilithium2 ...
+---------------------------------------------
+
+[Dilithium2] Extracting Certificate Public Key Hash
+CERT_HASH =  af7912e43dad267a8cd147a7f08a96843c86f8bd4e6368b2a4eadaebbfa01d20
+[Dilithium2] Extracting Public Key Hash
+PUB_HASH  =  af7912e43dad267a8cd147a7f08a96843c86f8bd4e6368b2a4eadaebbfa01d20
+[Dilithium2] Extracting Private Key → Public Key Hash
+PRIV_PUB_HASH =  af7912e43dad267a8cd147a7f08a96843c86f8bd4e6368b2a4eadaebbfa01d20
+
+[Dilithium2] Match result:
+  - Certificate ? PublicKey     OK
+  - Certificate ? PrivateKey    OK
+  - PublicKey  ? PrivateKey     OK
+
+---------------------------------------------
+  Checking Dilithium3 ...
+---------------------------------------------
+
+[Dilithium3] Extracting Certificate Public Key Hash
+CERT_HASH =  c1c9da148d0e8dd2467e3b6c2507b42f59fdb5dddac886343b873478a74369d9
+[Dilithium3] Extracting Public Key Hash
+PUB_HASH  =  c1c9da148d0e8dd2467e3b6c2507b42f59fdb5dddac886343b873478a74369d9
+[Dilithium3] Extracting Private Key → Public Key Hash
+PRIV_PUB_HASH =  c1c9da148d0e8dd2467e3b6c2507b42f59fdb5dddac886343b873478a74369d9
+
+[Dilithium3] Match result:
+  - Certificate ? PublicKey     OK
+  - Certificate ? PrivateKey    OK
+  - PublicKey  ? PrivateKey     OK
+
+---------------------------------------------
+  Checking Dilithium5 ...
+---------------------------------------------
+
+[Dilithium5] Extracting Certificate Public Key Hash
+CERT_HASH =  e0a9f8be2791ebb3c53a15317903416a0a74b9a9f1ec5154d984f84b01e5589a
+[Dilithium5] Extracting Public Key Hash
+PUB_HASH  =  e0a9f8be2791ebb3c53a15317903416a0a74b9a9f1ec5154d984f84b01e5589a
+[Dilithium5] Extracting Private Key → Public Key Hash
+PRIV_PUB_HASH =  e0a9f8be2791ebb3c53a15317903416a0a74b9a9f1ec5154d984f84b01e5589a
+
+[Dilithium5] Match result:
+  - Certificate ? PublicKey     OK
+  - Certificate ? PrivateKey    OK
+  - PublicKey  ? PrivateKey     OK
+
+=== CHECK END 2025/11/05 周三 23:10:32.18 ===
