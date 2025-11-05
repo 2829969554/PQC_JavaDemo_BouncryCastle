@@ -5,6 +5,7 @@
 
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
+import org.bouncycastle.asn1.pkcs.PrivateKeyInfo;
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
@@ -123,6 +124,12 @@ public class Main {
         AlgorithmIdentifier mlKemAlgId = new AlgorithmIdentifier(
                 MLKEYPubkeyType);
 
+        PrivateKeyInfo MLDSAprikeypkcs8 = new PrivateKeyInfo(mlDsaAlgId,privKey.getEncoded());
+        SubjectPublicKeyInfo MLDSApubkeypkcs8 = new SubjectPublicKeyInfo(mlDsaAlgId,pubKey.getEncoded());
+
+        PrivateKeyInfo MLKEMprikeypkcs8 = new PrivateKeyInfo(mlKemAlgId,kKey.getEncoded());
+        SubjectPublicKeyInfo MLKEMpubkeypkcs8 = new SubjectPublicKeyInfo(mlKemAlgId,kPub.getEncoded());
+
         // 分别编码成 SubjectPublicKeyInfo
         SubjectPublicKeyInfo dSpi = new SubjectPublicKeyInfo(mlDsaAlgId, pubKey.getEncoded());
         SubjectPublicKeyInfo kSpi = new SubjectPublicKeyInfo(mlKemAlgId, kPub.getEncoded());
@@ -240,11 +247,11 @@ public class Main {
         writeCertificateToPEM(cert, "./out/dilithium"+ KeyType +"CRYSTALSKyber_cert.crt");
         writeCertificateToDER(cert, "./out/dilithium"+ KeyType +"CRYSTALSKyber_cert.der");
         // 输出X509复合证书 签名算法的公钥和私钥
-        writePrivateKeyToPEM(privKey.getEncoded(), "./out/dilithium"+ KeyType +"CRYSTALSKyber_SignPrivate_key.pem");
-        writePublicKeyToPEM(pubKey.getEncoded(), "./out/dilithium"+ KeyType +"CRYSTALSKyber_SignPublic_key.pem");
+        writePrivateKeyToPEM(MLDSAprikeypkcs8.getEncoded(), "./out/dilithium"+ KeyType +"CRYSTALSKyber_SignPrivate_key.pem");
+        writePublicKeyToPEM(MLDSApubkeypkcs8.getEncoded(), "./out/dilithium"+ KeyType +"CRYSTALSKyber_SignPublic_key.pem");
         // 输出X509复合证书 密钥封装算法的公钥和私钥
-        writePrivateKeyToPEM(kKey.getEncoded(), "./out/dilithium"+ KeyType +"CRYSTALSKyber_KeyEncapsulationPrivate_key.pem");
-        writePublicKeyToPEM(kPub.getEncoded(), "./out/dilithium"+ KeyType +"CRYSTALSKyber_KeyEncapsulationPublic_key.pem");
+        writePrivateKeyToPEM(MLKEMprikeypkcs8.getEncoded(), "./out/dilithium"+ KeyType +"CRYSTALSKyber_KeyEncapsulationPrivate_key.pem");
+        writePublicKeyToPEM(MLKEMpubkeypkcs8.getEncoded(), "./out/dilithium"+ KeyType +"CRYSTALSKyber_KeyEncapsulationPublic_key.pem");
 
         System.out.println("=== 证书信息 ===");
         System.out.println("主题: " + cert.getSubjectX500Principal());
