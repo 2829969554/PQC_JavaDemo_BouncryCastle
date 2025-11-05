@@ -1,5 +1,4 @@
 
-
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
@@ -27,8 +26,13 @@ import java.util.Date;
 import javax.crypto.*;
 import javax.crypto.spec.*;
 import java.security.*;
-import java.util.HexFormat;
-import java.nio.charset.StandardCharsets;
+
+import org.bouncycastle.pqc.crypto.crystals.dilithium.*;
+import org.bouncycastle.pqc.crypto.util.PrivateKeyInfoFactory;
+import org.bouncycastle.pqc.crypto.util.SubjectPublicKeyInfoFactory;
+import org.bouncycastle.asn1.pkcs.PrivateKeyInfo;
+import org.bouncycastle.asn1.pkcs.*;
+
 
 
 
@@ -40,68 +44,7 @@ public class Main {
     }
 
     public static void main(String[] args) throws Exception {
-        // 按名称正常调用1:
-        MessageDigest md = MessageDigest.getInstance("RipeMD160");
-        md.update("HelloWorld".getBytes("UTF-8"));
-        byte[] result = md.digest();
-        System.out.println("RipeMD160:" + HexFormat.of().formatHex(result));
 
-        // 按名称正常调用2:
-        KeyGenerator keyGen = KeyGenerator.getInstance("HmacMD5");
-        SecretKey key = keyGen.generateKey();
-        // 打印随机生成的key:
-        byte[] skey = key.getEncoded();
-        System.out.println("KEY:" + HexFormat.of().formatHex(skey));
-
-        Mac mac = Mac.getInstance("HmacMD5");
-        mac.init(key);
-        mac.update("HelloWorld".getBytes("UTF-8"));
-        result = mac.doFinal();
-        System.out.println("HmacMD5:" + HexFormat.of().formatHex(result));
-
-        //3
-        byte[] hkey = HexFormat.of().parseHex(HexFormat.of().formatHex(skey));
-        SecretKey mkey = new SecretKeySpec(hkey, "HmacMD5");
-        Mac mmac = Mac.getInstance("HmacMD5");
-        mmac.init(mkey);
-        mmac.update("HelloWorld".getBytes("UTF-8"));
-        result = mmac.doFinal();
-        System.out.println("二次HmacMD5：" + HexFormat.of().formatHex(result)); // 4af40be7864efaae1473a4c601b650ae
-
-        //4
-        // 生成RSA公钥/私钥:
-        KeyPairGenerator kpGen = KeyPairGenerator.getInstance("RSA");
-        kpGen.initialize(1024);
-        KeyPair kp = kpGen.generateKeyPair();
-        PrivateKey sk = kp.getPrivate();
-        PublicKey pk = kp.getPublic();
-
-        // 待签名的消息:
-        byte[] message = "Hello, I am Bob!".getBytes(StandardCharsets.UTF_8);
-
-        // 用私钥签名:
-        Signature s = Signature.getInstance("SHA1withRSA");
-        s.initSign(sk);
-        s.update(message);
-        byte[] signed = s.sign();
-        System.out.println("RSA签名: " + HexFormat.of().formatHex(signed));
-
-        // 用公钥验证:
-        Signature v = Signature.getInstance("SHA1withRSA");
-        v.initVerify(pk);
-        v.update(message);
-        boolean valid = v.verify(signed);
-        System.out.println("状态： " + valid);
-
-        //5
-        int maxKeySize = javax.crypto.Cipher.getMaxAllowedKeyLength("AES");
-        System.out.println("Max Key Size for AES : " + maxKeySize);
-
-
-
-        //System.exit(0);
-
-        //以上代码可以忽略，这是学习过程中做笔记的东西，下面开始本专题正式
 
         try {
             System.out.println("使用底层Dilithium API生成证书...");
@@ -142,11 +85,15 @@ public class Main {
         DilithiumPublicKeyParameters pubKey = (DilithiumPublicKeyParameters) keyPair.getPublic();
         DilithiumPrivateKeyParameters privKey = (DilithiumPrivateKeyParameters) keyPair.getPrivate();
 
+
         System.out.println("Dilithium"+ KeyType +" 密钥对生成成功");
 
         // 设置正确的OID和参数（包含NULL）
         AlgorithmIdentifier sigAlgId = getAlgorithmIdentifier(params);
         System.out.println("使用算法OID: " + sigAlgId.getAlgorithm());
+
+        PrivateKeyInfo prikeypkcs8 = new PrivateKeyInfo(sigAlgId,privKey.getEncoded());
+        SubjectPublicKeyInfo pubkeypkcs8 = new SubjectPublicKeyInfo(sigAlgId,pubKey.getEncoded());
 
         // 构建证书
         X500Name subject = new X500Name("CN=Test Dilithium"+ KeyType +" Certificate, O=Demo, C=CN");
@@ -200,16 +147,14 @@ public class Main {
                 .setProvider("BC")
                 .getCertificate(certHolder);
 
+
         System.out.println("证书生成成功");
 
-        // 验证签名算法标识符包含NULL参数
-        byte[] encodedCert = cert.getEncoded();
-        // 可以在这里添加验证逻辑来检查是否包含05 00
 
         // 输出文件
         writeCertificateToPEM(cert, "./out/dilithium"+ KeyType +"_cert.crt");
-        writePrivateKeyToPEM(privKey.getEncoded(), "./out/dilithium"+ KeyType +"_private_key.pem");
-        writePublicKeyToPEM(pubKey.getEncoded(), "./out/dilithium"+ KeyType +"_public_key.pem");
+        writePrivateKeyToPEM(prikeypkcs8.getEncoded(), "./out/dilithium"+ KeyType +"_private_key.pem");
+        writePublicKeyToPEM(pubkeypkcs8.getEncoded(), "./out/dilithium"+ KeyType +"_public_key.pem");
         writeCertificateToDER(cert, "./out/dilithium"+ KeyType +"_cert.der");
 
         System.out.println("=== 证书信息 ===");
